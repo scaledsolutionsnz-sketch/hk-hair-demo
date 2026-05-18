@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HK Hair – Premium Hair Salon | Waihao Downs, South Canterbury</title>
+  <meta name="description" content="HK Hair is South Canterbury's premium rural hair salon based in Waihao Downs. Expert cuts, colour, balayage, keratin treatments and bridal styling by Kate.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── CSS Variables ─────────────────────────────────── */
+    :root {
+      --primary:      #0f0e0d;
+      --primary-soft: #1a1918;
+      --accent:       #c9748a;
+      --accent-light: #d98fa3;
+      --accent-dark:  #a85b72;
+      --text:         #e8e2dc;
+      --text-muted:   #9e9088;
+      --surface:      #1e1c1a;
+      --surface-2:    #242220;
+      --bg-off:       #f7f3f0;
+      --bg-light:     #fdf9f7;
+      --border:       rgba(201,116,138,0.18);
+      --radius:       14px;
+      --radius-lg:    22px;
+      --shadow:       0 4px 24px rgba(0,0,0,0.22);
+      --shadow-accent:0 8px 32px rgba(201,116,138,0.28);
+      --transition:   0.32s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ─── Reset & Base ──────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-off);
+      color: var(--primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a  { text-decoration: none; color: inherit; }
+
+    /* ─── Typography ────────────────────────────────────── */
+    h1,h2,h3,h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); }
+    h2 { font-size: clamp(2rem, 3.5vw, 3rem); }
+    h3 { font-size: 1.25rem; font-weight: 700; }
+    p  { line-height: 1.72; color: #4a3f38; }
+
+    /* ─── Utility ───────────────────────────────────────── */
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 0.85rem 2rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; font-size: 0.95rem;
+      border: none; border-radius: 50px;
+      cursor: pointer; transition: var(--transition);
+      letter-spacing: 0.01em;
+    }
+    .btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-accent);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+    }
+    .btn-outline:hover { background: var(--accent); color: #fff; }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      border-radius: 50px; padding: 0.3rem 0.9rem;
+      margin-bottom: 1.1rem;
+    }
+
+    /* ─── Fade-up animation ─────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── NAV ───────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0;
+      width: 100%; padding: 0;
+      z-index: 1000;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(15,14,13,0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.35);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.9rem 28px;
+    }
+    .nav-logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 1.45rem;
+      color: #fff; letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.82);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500; font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent-light); }
+    .nav-cta { padding: 0.65rem 1.4rem; font-size: 0.88rem; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: #fff; border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column; gap: 0;
+      background: rgba(15,14,13,0.98);
+      padding: 1rem 28px 1.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: rgba(255,255,255,0.85);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500; font-size: 1rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .mobile-menu .btn { margin-top: 1rem; align-self: flex-start; }
+
+    /* ─── HERO ──────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=80');
+      background-size: cover; background-position: center;
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(10,9,8,0.72) 0%,
+        rgba(10,9,8,0.5) 60%,
+        rgba(80,30,50,0.38) 100%
+      );
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 680px;
+      padding: 120px 28px 80px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--accent-light);
+      margin-bottom: 1.4rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block; width: 28px; height: 2px;
+      background: var(--accent);
+    }
+    .hero h1 {
+      color: #fff;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.3);
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent-light);
+    }
+    .hero-sub {
+      color: rgba(255,255,255,0.8);
+      font-size: 1.15rem; font-weight: 400;
+      line-height: 1.65;
+      margin-bottom: 2.4rem;
+      max-width: 460px;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: bounce 2.2s ease-in-out infinite;
+    }
+    .hero-scroll::after {
+      content: '';
+      display: block; width: 1px; height: 38px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── STATS STRIP ───────────────────────────────────── */
+    .stats-strip {
+      background: var(--primary);
+      padding: 2.2rem 0;
+    }
+    .stats-inner {
+      display: flex; justify-content: center;
+      gap: 3rem; flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center; color: #fff;
+    }
+    .stat-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.2rem; font-weight: 800;
+      color: var(--accent-light);
+    }
+    .stat-label {
+      font-size: 0.78rem; font-weight: 500;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin-top: 0.2rem;
+    }
+
+    /* ─── ABOUT ─────────────────────────────────────────── */
+    .about {
+      padding: 7rem 0;
+      background: var(--bg-light);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-img {
+      width: 100%; aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -1.5rem; right: -1.5rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 1.4rem 1.6rem;
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: var(--shadow-accent);
+    }
+    .about-badge-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2rem; font-weight: 800; line-height: 1;
+    }
+    .about-badge-txt {
+      font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin-top: 0.3rem;
+    }
+    .about-text { }
+    .about-text h2 {
+      color: var(--primary);
+      margin-bottom: 1.4rem;
+    }
+    .about-text p {
+      margin-bottom: 1.2rem;
+      font-size: 1.02rem;
+    }
+    .about-pills {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      margin-top: 2rem;
+    }
+    .pill {
+      background: #f0e8e5;
+      color: #5a3040;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem; font-weight: 600;
+      padding: 0.45rem 1rem;
+      border-radius: 50px;
+    }
+
+    /* ─── SERVICES ──────────────────────────────────────── */
+    .services {
+      padding: 7rem 0;
+      background: var(--primary);
+      clip-path: polygon(0 3%, 100% 0, 100% 97%, 0 100%);
+    }
+    .services-head { text-align: center; margin-bottom: 3.5rem; }
+    .services-head h2 { color: #fff; margin-bottom: 0.8rem; }
+    .services-head p { color: rgba(255,255,255,0.55); max-width: 500px; margin: 0 auto; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: var(--transition);
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-accent);
+      border-color: var(--accent);
+    }
+    .service-icon {
+      width: 48px; height: 48px;
+      background: rgba(201,116,138,0.12);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+    .service-card h3 { color: #fff; margin-bottom: 0.6rem; }
+    .service-card p { color: rgba(255,255,255,0.5); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ─── GALLERY ───────────────────────────────────────── */
+    .gallery {
+      padding: 7rem 0;
+      background: var(--bg-off);
+    }
+    .gallery-head { margin-bottom: 3rem; }
+    .gallery-head h2 { color: var(--primary); margin-bottom: 0.5rem; }
+    .gallery-head p { color: var(--text-muted); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.2rem;
+    }
+    .gallery-item {
+      overflow: hidden; border-radius: var(--radius);
+      position: relative;
+    }
+    .gallery-item:first-child {
+      grid-row: span 2;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,9,8,0.55), transparent 50%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    /* ─── REVIEWS ───────────────────────────────────────── */
+    .reviews {
+      padding: 7rem 0;
+      background: var(--primary-soft);
+      clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
+    }
+    .reviews-head { text-align: center; margin-bottom: 3.5rem; }
+    .reviews-head h2 { color: #fff; margin-bottom: 0.8rem; }
+    .google-rating {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 50px; padding: 0.5rem 1.4rem;
+      color: #fff; font-size: 0.9rem; font-weight: 500;
+    }
+    .stars { color: #FFC107; letter-spacing: 2px; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      transition: var(--transition);
+    }
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-accent);
+    }
+    .review-stars { color: #FFC107; font-size: 1rem; margin-bottom: 1rem; }
+    .review-text {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.93rem; line-height: 1.7;
+      margin-bottom: 1.4rem;
+    }
+    .reviewer {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .reviewer-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; font-size: 0.9rem; color: #fff;
+    }
+    .reviewer-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600; color: #fff; font-size: 0.9rem;
+    }
+    .reviewer-date {
+      font-size: 0.75rem; color: rgba(255,255,255,0.35);
+      margin-top: 0.1rem;
+    }
+
+    /* ─── BOOKING / CONTACT ─────────────────────────────── */
+    .contact {
+      padding: 7rem 0;
+      background: var(--bg-light);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info h2 { color: var(--primary); margin-bottom: 1.1rem; }
+    .contact-info p { margin-bottom: 2rem; font-size: 1.02rem; }
+    .contact-details {
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .contact-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      background: rgba(201,116,138,0.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .contact-item-text strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; font-size: 0.82rem;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent); margin-bottom: 0.15rem;
+    }
+    .contact-item-text span { font-size: 0.95rem; color: #4a3f38; }
+
+    /* Form */
+    .contact-form-wrap {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+      border: 1px solid rgba(201,116,138,0.12);
+    }
+    .form-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; font-size: 1.25rem;
+      color: var(--primary); margin-bottom: 1.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: #f8f4f2;
+      border: 1.5px solid #e8ddd8;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      color: var(--primary);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(201,116,138,0.12);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #b0a098; }
+    .form-group textarea { height: 110px; resize: vertical; }
+    .form-group select { cursor: pointer; }
+    .form-submit {
+      width: 100%; padding: 1rem;
+      background: var(--accent);
+      color: #fff; border: none;
+      border-radius: 50px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; font-size: 1rem;
+      cursor: pointer; transition: var(--transition);
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-accent);
+    }
+
+    /* ─── FOOTER ────────────────────────────────────────── */
+    footer {
+      background: var(--primary);
+      padding: 3.5rem 0 2rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap; gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .footer-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 1.5rem;
+      color: #fff;
+    }
+    .footer-brand span { color: var(--accent); }
+    .footer-tagline {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.82rem; margin-top: 0.4rem;
+    }
+    .footer-links h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; font-size: 0.8rem;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.4); margin-bottom: 0.8rem;
+    }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-links ul a {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.88rem; transition: color 0.2s;
+    }
+    .footer-links ul a:hover { color: var(--accent-light); }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 2rem;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.78rem;
+    }
+    .footer-bottom a { color: rgba(255,255,255,0.4); }
+
+    /* ─── RESPONSIVE ────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-image-wrap { max-width: 480px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; }
+      .gallery-item:first-child { grid-row: span 1; grid-column: span 2; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-content { padding-top: 100px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-column: span 1; }
+      .form-row { grid-template-columns: 1fr; }
+      .stats-inner { gap: 1.8rem; }
+      .services {
+        clip-path: polygon(0 2%, 100% 0, 100% 98%, 0 100%);
+      }
+      .reviews {
+        clip-path: polygon(0 2%, 100% 0, 100% 98%, 0 100%);
+      }
+      .about-badge { right: 0; bottom: -1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────────────── -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#"><span>HK</span> Hair</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact"><span class="btn nav-cta">Book Now</span></a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" aria-label="Menu" role="button">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about"    onclick="closeMobile()">About</a>
+      <a href="#services" onclick="closeMobile()">Services</a>
+      <a href="#gallery"  onclick="closeMobile()">Gallery</a>
+      <a href="#reviews"  onclick="closeMobile()">Reviews</a>
+      <a href="#contact" class="btn" onclick="closeMobile()">Book Now</a>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────────── -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-tag">Waihao Downs · South Canterbury</div>
+        <h1>HK <em>Hair</em></h1>
+        <p class="hero-sub">Premium salon services brought to the heart of South Canterbury — expert colour, cuts, and styling by Kate.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn">Book an Appointment</a>
+          <a href="#services" class="btn btn-outline" style="border-color:rgba(255,255,255,0.4);color:#fff;">Our Services</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- ─── STATS ────────────────────────────────────────── -->
+  <div class="stats-strip">
+    <div class="container">
+      <div class="stats-inner">
+        <div class="stat fade-up">
+          <div class="stat-num">4.8★</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div class="stat fade-up" style="transition-delay:0.1s">
+          <div class="stat-num">6+</div>
+          <div class="stat-label">Services Offered</div>
+        </div>
+        <div class="stat fade-up" style="transition-delay:0.2s">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+        <div class="stat fade-up" style="transition-delay:0.3s">
+          <div class="stat-num">Rural</div>
+          <div class="stat-label">South Canterbury Based</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── ABOUT ────────────────────────────────────────── -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap fade-up">
+          <img
+            class="about-img"
+            src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80"
+            alt="Kate styling hair at HK Hair salon, Waihao Downs"
+          />
+          <div class="about-badge">
+            <div class="about-badge-num">★4.8</div>
+            <div class="about-badge-txt">Google Rating</div>
+          </div>
+        </div>
+        <div class="about-text fade-up" style="transition-delay:0.15s">
+          <div class="tag">About Kate</div>
+          <h2>Salon Quality, Right Here in South Canterbury</h2>
+          <p>Kate has been transforming hair across South Canterbury for years — bringing big-city expertise to the rural community of Waihao Downs without compromising on quality or experience.</p>
+          <p>At HK Hair, you're not just a booking number. Every client gets Kate's full attention, honest advice, and results you'll actually love. Whether you're after a classic cut, a bold colour transformation, or bridal styling for your special day, Kate delivers with care and skill every single time.</p>
+          <p>Conveniently located in Waihao Downs, HK Hair is the go-to destination for locals across the region who want premium hair services without the drive to the city.</p>
+          <div class="about-pills">
+            <span class="pill">Expert Colourist</span>
+            <span class="pill">Balayage Specialist</span>
+            <span class="pill">Bridal Styling</span>
+            <span class="pill">Keratin Treatments</span>
+            <span class="pill">Rural South Canterbury</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES ─────────────────────────────────────── -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-head fade-up">
+        <div class="tag" style="color:var(--accent-light);border-color:var(--accent-light);">What We Offer</div>
+        <h2>Our Services</h2>
+        <p>From everyday cuts to luxury treatments — everything your hair needs, all in one place.</p>
+      </div>
+      <div class="services-grid">
+
+        <div class="service-card fade-up" style="transition-delay:0.05s">
+          <div class="service-icon">✂️</div>
+          <h3>Cuts &amp; Styling</h3>
+          <p>Precision cuts tailored to your face shape and lifestyle. Blow-dries and finishing included.</p>
+        </div>
+
+        <div class="service-card fade-up" style="transition-delay:0.1s">
+          <div class="service-icon">🎨</div>
+          <h3>Colour &amp; Highlights</h3>
+          <p>Full colour, partial highlights, and everything in between — vibrant, long-lasting results.</p>
+        </div>
+
+        <div class="service-card fade-up" style="transition-delay:0.15s">
+          <div class="service-icon">🌿</div>
+          <h3>Balayage &amp; Ombré</h3>
+          <p>Soft, sun-kissed colour blended to perfection. Kate's balayage work is truly exceptional.</p>
+        </div>
+
+        <div class="service-card fade-up" style="transition-delay:0.2s">
+          <div class="service-icon">💎</div>
+          <h3>Keratin Treatments</h3>
+          <p>Smooth away frizz and restore shine with professional keratin treatments that last for months.</p>
+        </div>
+
+        <div class="service-card fade-up" style="transition-delay:0.25s">
+          <div class="service-icon">🌸</div>
+          <h3>Perms &amp; Relaxers</h3>
+          <p>Modern perms for volume and texture, or relaxers for silky-smooth manageability.</p>
+        </div>
+
+        <div class="service-card fade-up" style="transition-delay:0.3s">
+          <div class="service-icon">💍</div>
+          <h3>Bridal &amp; Special Occasions</h3>
+          <p>Look stunning on your big day. Kate specialises in bridal updos, trial runs, and event styling.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GALLERY ───────────────────────────────────────── -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="gallery-head fade-up">
+        <div class="tag">Our Work</div>
+        <h2>Fresh from the Chair</h2>
+        <p style="color:var(--text-muted)">A glimpse of the transformations that happen every day at HK Hair.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item fade-up">
+          <img
+            src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800&q=80"
+            alt="Balayage colour result at HK Hair"
+          />
+          <div class="gallery-overlay"></div>
+        </div>
+        <div class="gallery-item fade-up" style="transition-delay:0.1s">
+          <img
+            src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=800&q=80"
+            alt="HK Hair salon interior, Waihao Downs"
+            style="min-height:220px;"
+          />
+          <div class="gallery-overlay"></div>
+        </div>
+        <div class="gallery-item fade-up" style="transition-delay:0.2s">
+          <img
+            src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80"
+            alt="Hair colour and highlights result at HK Hair"
+            style="min-height:220px;"
+          />
+          <div class="gallery-overlay"></div>
+        </div>
+        <div class="gallery-item fade-up" style="transition-delay:0.15s">
+          <img
+            src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80"
+            alt="Styled hair by Kate at HK Hair"
+            style="min-height:220px;"
+          />
+          <div class="gallery-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── REVIEWS ───────────────────────────────────────── -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="reviews-head fade-up">
+        <div class="tag" style="color:var(--accent-light);border-color:var(--accent-light);">Client Love</div>
+        <h2>What Our Clients Say</h2>
+        <div class="google-rating" style="margin:1rem auto 0;max-width:fit-content;">
+          <span class="stars">★★★★★</span>
+          <span><strong>4.8</strong> on Google</span>
+        </div>
+      </div>
+      <div class="reviews-grid">
+
+        <div class="review-card fade-up" style="transition-delay:0.05s">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Kate is absolutely brilliant — I drove all the way from Timaru and it was 100% worth it. My balayage turned out better than anything I've had done in the city. She really listens to what you want and delivers every time."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">SJ</div>
+            <div>
+              <div class="reviewer-name">Sarah J.</div>
+              <div class="reviewer-date">3 weeks ago · Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card fade-up" style="transition-delay:0.12s">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"I've been going to Kate for my colour for over two years now. The atmosphere is so relaxed and friendly — feels like catching up with a mate. My hair has never been healthier. Wouldn't go anywhere else!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">ML</div>
+            <div>
+              <div class="reviewer-name">Melissa L.</div>
+              <div class="reviewer-date">1 month ago · Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card fade-up" style="transition-delay:0.2s">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Kate did my wedding hair and I cried happy tears when I saw it. She nailed my vision from the trial right through to the big day. So grateful to have a talented stylist like her right here in South Canterbury."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">RP</div>
+            <div>
+              <div class="reviewer-name">Rachel P.</div>
+              <div class="reviewer-date">2 months ago · Google Review</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT / BOOKING ─────────────────────────────── -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info fade-up">
+          <div class="tag">Get In Touch</div>
+          <h2>Book Your Appointment</h2>
+          <p>Ready for a fresh look? Fill out the form and Kate will get back to you to confirm your booking. Alternatively, give her a call or send a text.</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div class="contact-item-text">
+                <strong>Phone / Text</strong>
+                <span><a href="tel:0275214600" style="color:#4a3f38;">027 521 4600</a></span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">✉️</div>
+              <div class="contact-item-text">
+                <strong>Email</strong>
+                <span><a href="mailto:headkandynz.@gmail.com" style="color:#4a3f38;">headkandynz.@gmail.com</a></span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div class="contact-item-text">
+                <strong>Location</strong>
+                <span>Waihao Downs, South Canterbury, New Zealand</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">🕐</div>
+              <div class="contact-item-text">
+                <strong>Hours</strong>
+                <span>Tue – Sat: 9:00am – 5:00pm<br>Sun – Mon: Closed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap fade-up" style="transition-delay:0.15s">
+          <div class="form-title">Request a Booking</div>
+          <form action="https://api.staticforms.xyz/submit" method="post">
+            <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6">
+            <div class="form-row">
+              <div class="form-group">
+                <input type="text" name="firstName" placeholder="First Name" required>
+              </div>
+              <div class="form-group">
+                <input type="text" name="lastName" placeholder="Last Name" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+            <div class="form-group">
+              <input type="tel" name="phone" placeholder="Phone Number">
+            </div>
+            <div class="form-group">
+              <select name="service" required>
+                <option value="" disabled selected>Select a Service</option>
+                <option>Cut &amp; Blow Dry</option>
+                <option>Colour &amp; Highlights</option>
+                <option>Balayage / Ombré</option>
+                <option>Keratin Treatment</option>
+                <option>Perms &amp; Relaxers</option>
+                <option>Bridal / Special Occasion</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <textarea name="message" placeholder="Preferred dates/times, or any questions for Kate..."></textarea>
+            </div>
+            <button type="submit" class="form-submit">Request Booking →</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand"><span>HK</span> Hair</div>
+          <div class="footer-tagline">Premium Hair Salon · Waihao Downs, South Canterbury</div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About Kate</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Book Now</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#contact">Cuts &amp; Styling</a></li>
+            <li><a href="#contact">Colour &amp; Highlights</a></li>
+            <li><a href="#contact">Balayage &amp; Ombré</a></li>
+            <li><a href="#contact">Keratin Treatments</a></li>
+            <li><a href="#contact">Bridal Styling</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:0275214600">027 521 4600</a></li>
+            <li><a href="mailto:headkandynz.@gmail.com">headkandynz.@gmail.com</a></li>
+            <li><a href="#contact">Waihao Downs, South Canterbury</a></li>
+            <li><a href="#contact">Tue–Sat: 9am–5pm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 HK Hair · Waihao Downs · All rights reserved ·
+        <a href="https://scaleds.co.nz" target="_blank">Website by Scaled Solutions</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ───────────────────────────────────────── -->
+  <script>
+    // --- Nav scroll effect ---
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // --- Hamburger menu ---
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    function closeMobile() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    }
+
+    // --- IntersectionObserver fade-up ---
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
